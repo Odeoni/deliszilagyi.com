@@ -59,19 +59,19 @@ function build(){
     const q=(y-g)*.34;p.curve(hit[3]+(lane-hit[3])*.35,y-q,lane,y-q,lane,y+q*.8);
     stops.push([a.b-vh*.5,(p.cut(),p.mark())]);
   }
-  // 4. A studio. The dot walks in and becomes the sound.
+  // 4. A studio. The dot walks in, looks around and leaves.
   b=B.studio;
   {
     const h=b.h,w=Math.min(b.w*.94,h*1.75),x=b.x+b.w-w,y=b.y,U=(u,v)=>[x+u*w,y+v*h];
     const poly=[[1,.34],[1,0],[.4,0],[.09,.17],[0,.34],[0,.66],[.09,.83],[.4,1],[1,1],[1,.5]].map(q=>U(...q));
     p.to(lane,poly[0][1]-h*.1);open(b,.95);
     p.to(lane,poly[0][1]);for(const q of poly)p.to(...q);
-    const s=U(.5,.5),d=U(1,.42);p.cut();const inFrom=p.mark();
+    const s=U(.5,.5),d=U(1,.42);
     p.curve(x+w*.9,y+h*.56,x+w*.72,y+h*.66,...s);
     shut(b,.9);
-    p.curve(x+w*.4,y+h*.4,x+w*.74,y+h*.42,...d);p.cut();room={x,y,w,h,poly,inFrom,inTo:p.mark()};stops.push([b.b-vh*.5,p.mark()]);
+    p.curve(x+w*.4,y+h*.4,x+w*.74,y+h*.42,...d);room={x,y,w,h,poly};p.cut();stops.push([b.b-vh*.5,p.mark()]);
     p.to(lane,d[1]);
-    buildSand();
+    fitSand();
   }
   // 5. Every home.
   b=B.street;
@@ -122,7 +122,6 @@ function build(){
     if(s.draw&&o.len>0){o.el=document.createElementNS(NS,'path');o.el.setAttribute('d','M'+s.p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'));o.el.style.visibility='hidden';svg.append(o.el)}
     return o;
   });
-  room.from=segs[room.inFrom].from;room.to=segs[room.inTo].from;
   const max=document.documentElement.scrollHeight-vh;
   keys=[[0,0]];
   for(const[s,i]of stops)keys.push([Math.min(max-40,Math.max(keys[keys.length-1][0]+1,s)),segs[i].from]);
@@ -178,54 +177,23 @@ function drawDone(w,h,pw){
   const L=(c,s,...q)=>`<polyline points="${q.map((v,i)=>(v*(i%2?h:w)).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
   $('done').setAttribute('viewBox',`0 0 ${w} ${h}`);
   $('done').innerHTML=
-    R('#0f2f28',-.02,-.04,1.04,.915)+P('#f8fbf5',0,0,1,0,.77,.15,.23,.15)+P('#cfdfcb',0,0,.23,.15,.23,.6,0,.84)+P('#bdd2bf',1,0,.77,.15,.77,.6,1,.84)+
+    R('#e4eee0',-.02,-.04,1.04,.915)+P('#f8fbf5',0,0,1,0,.77,.15,.23,.15)+P('#cfdfcb',0,0,.23,.15,.23,.6,0,.84)+P('#bdd2bf',1,0,.77,.15,.77,.6,1,.84)+
     P('#eef5ea',.23,.15,.77,.15,.77,.6,.23,.6)+P('#8fb09f',0,.84,.23,.6,.77,.6,1,.84)+
     [.115,.23,.345,.46,.575,.69,.805,.92].map(t=>L('#7fa291',1,.23+.54*t,.6,t,.84)).join('')+
     P('#dfeada',.33,.7,.56,.7,.62,.8,.26,.8)+
     R('#0f2f28',.3,.22,.16,.23)+R('#fff',.306,.232,.0705,.206)+R('#fff',.3835,.232,.0705,.206)+
     R('#1f4a40',.52,.39,.2,.16,.02)+R('#0f2f28',.5,.5,.24,.155,.025)+R('#2b5b4f',.522,.5,.095,.08,.015)+R('#2b5b4f',.623,.5,.095,.08,.015)+
-    L('#0f2f28',3,.255,.64,.255,.34)+L('#0f2f28',3,.24,.64,.27,.64)+P('#ffd02e',.225,.34,.285,.34,.27,.25,.24,.25);
+    L('#0f2f28',3,.255,.64,.255,.34)+L('#0f2f28',3,.24,.64,.27,.64)+P('#ffd02e',.225,.34,.285,.34,.27,.25,.24,.25)+
+    L('#0f2f28',3,0,0,1,0,1,.84,0,.84,0,0);
   const ph=$('phone').style;ph.width=pw+'px';ph.height=h*1.09+'px';ph.borderRadius=pw*.13+'px';
   $('phone').style.setProperty('--bar',h*.145+'px');
 }
 
-// Sand on a shaking plate. Sound pushes each grain until it finds a line that does not move.
-// While the dot is in the studio it is the sound, and the note changes as it walks.
-const cv=$('sand'),g=cv.getContext('2d');let grains,shape,dpr,seen=false;
-const NOTES=[[1,3],[2,5],[3,4],[3,7]];
-function buildSand(){
+// The studio is filled with the same sand as the home page, cut to the shape of its walls.
+const cv=$('sand');
+function fitSand(){
   const{x,y,w,h,poly}=room,o=box($('studio'));
-  dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;cv.style.cssText=`left:${x-o.x}px;top:${y-o.y}px;width:${w}px;height:${h}px`;
-  shape=new Path2D;for(const q of poly)shape.lineTo(q[0]-x,q[1]-y);shape.closePath();
-  const n=Math.round(Math.min(9000,Math.max(2600,w*h/42)));grains=new Float32Array(n*2);
-  const c=document.createElement('canvas').getContext('2d');
-  for(let i=0;i<n;i++){let u,v;do{u=Math.random();v=Math.random()}while(!c.isPointInPath(shape,u*w,v*h));grains[i*2]=u;grains[i*2+1]=v}
-  if(still.matches)for(let i=0;i<260;i++)shake(NOTES[1]);
-  paint();
-}
-function shake([n,m]){
-  const P=Math.PI,{w,h}=room,ar=w/h;
-  for(let i=0;i<grains.length;i+=2){
-    const u=grains[i],v=grains[i+1],f=Math.cos(n*P*u)*Math.cos(m*P*v)-Math.cos(m*P*u)*Math.cos(n*P*v),s=Math.min(.055,Math.abs(f)*.05)+.0006;
-    const p=u+(Math.random()-.5)*s,q=v+(Math.random()-.5)*s*ar*.7;
-    if(inside(p,q)){grains[i]=p;grains[i+1]=q}
-  }
-}
-// The studio outline: full width behind x=.4, splayed in two steps in front of it.
-function inside(u,v){
-  const e=.008;if(u<e||u>1-e)return false;
-  const d=u>=.4?0:u>=.09?.17*(.4-u)/.31:.17+.17*(.09-u)/.09;
-  return v>d+e&&v<1-d-e;
-}
-function paint(){
-  const{w,h}=room;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.fillStyle='#e4eee0';
-  const z=w<500?1.1:1.5;for(let i=0;i<grains.length;i+=2)g.fillRect(grains[i]*w-z/2,grains[i+1]*h-z/2,z,z);
-}
-function sound(){
-  const u=(here[0]-room.x)/room.w,v=(here[1]-room.y)/room.h;
-  if(!inside(u,v))return;
-  const q=Math.max(0,Math.min(.999,(cur-room.from)/(room.to-room.from)));
-  shake(NOTES[Math.floor(q*NOTES.length)]);shake(NOTES[Math.floor(q*NOTES.length)]);
+  cv.style.cssText=`left:${x-o.x}px;top:${y-o.y}px;width:${w}px;height:${h}px;clip-path:polygon(${poly.map(q=>(q[0]-x).toFixed(1)+'px '+(q[1]-y).toFixed(1)+'px').join(',')})`;
 }
 
 function frame(now){
@@ -234,16 +202,15 @@ function frame(now){
   const w=want();
   cur=cur<0||Math.abs(w-cur)<.4?w:cur+(w-cur)*(1-Math.exp(-dt/95));
   place(cur);
-  if(seen){sound();paint()}
-  if(seen&&!document.hidden||cur!==w)raf=requestAnimationFrame(frame);
+  if(cur!==w)raf=requestAnimationFrame(frame);
 }
 const run=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
 function fit(){build();cur=still.matches?total:want();place(cur);run()}
 addEventListener('scroll',run,{passive:true});
 document.addEventListener('visibilitychange',()=>document.hidden||run());
 still.addEventListener('change',fit);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()}).observe($('studio'));
 // Rebuild when the width or the text changes, not when a phone hides its address bar.
 new ResizeObserver(()=>{const w=document.documentElement.clientWidth,h=document.querySelector('main').offsetHeight;if(w===W0&&Math.abs(h-H0)<120)return;W0=w;H0=h;fit()}).observe(document.querySelector('main'));
 document.fonts?.ready.then(fit);
+sand(cv);
 }
