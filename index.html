@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deli Szilágyi · Software and web design</title>
+<meta name="description" content="Software development, web design and business consulting for businesses, mainly in the UK. Szilágyi Ferenc Deli, sole trader, Hungary.">
+<link rel="canonical" href="https://deliszilagyi.com/">
+<meta property="og:title" content="Deli Szilágyi">
+<meta property="og:description" content="Software development, web design and business consulting.">
+<meta property="og:url" content="https://deliszilagyi.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e4eee0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2f28'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffd02e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=familjen-grotesk:400,500,600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Szilágyi Ferenc Deli egyéni vállalkozó","url":"https://deliszilagyi.com/","email":"hello@deliszilagyi.com","taxID":"92666911-1-33","foundingDate":"2027-01-01","founder":{"@type":"Person","name":"Ferenc Deli Szilágyi"},"address":{"@type":"PostalAddress","streetAddress":"Gerecse utca 1","postalCode":"2094","addressLocality":"Nagykovácsi","addressCountry":"HU"}}
+</script>
+<style>
+:root{--pale:#e4eee0;--pine:#0f2f28;--sun:#ffd02e;--soft:#a9c4b4}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--pine);font:400 18px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pine);outline-offset:4px}
+footer a:focus-visible{outline-color:var(--sun)}
+
+.room{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.room canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1{position:absolute;left:4vw;bottom:clamp(104px,15vh,150px);margin:0;font-weight:600;font-size:clamp(76px,19.5vw,330px);line-height:.84;letter-spacing:-.045em;pointer-events:none;user-select:none}
+h1 span{display:block}
+.room p{position:absolute;left:4.6vw;right:4.6vw;bottom:clamp(28px,5vh,48px);margin:0;font-size:clamp(18px,1.7vw,26px);line-height:1.25;font-weight:500;pointer-events:none}
+.src{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none}
+.src::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--pine)}
+.src:active{cursor:grabbing}
+
+section{padding:clamp(72px,11vw,170px) 4.6vw}
+section h2{margin:0;font-weight:400;font-size:18px}
+ul{list-style:none;margin:clamp(20px,2.4vw,36px) 0 0;padding:0}
+li{font-weight:600;font-size:clamp(36px,7.4vw,118px);line-height:1;letter-spacing:-.045em;padding:.12em 0}
+li small{font-size:18px;font-weight:400;letter-spacing:0;white-space:nowrap}
+
+footer{background:var(--pine);color:var(--pale);padding:clamp(64px,9vw,140px) 4.6vw clamp(32px,4vw,56px)}
+.mail{display:inline-block;font-weight:600;font-size:clamp(25px,6.2vw,98px);line-height:1.05;letter-spacing:-.04em;text-decoration:none;border-bottom:.06em solid var(--sun)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 40px;margin:clamp(72px,9vw,140px) 0 0;font-size:16px;line-height:1.45}
+dt{color:var(--soft)}dd{margin:0}
+@media(max-width:860px){dl{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header class="room" id="room">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <h1 id="n" aria-label="Deli Szilágyi"><span>Deli</span><span>Szilágyi</span></h1>
+    <p>Software and websites for businesses.</p>
+    <button class="src" id="s" type="button" aria-label="Sound source. Move it with the arrow keys."></button>
+  </header>
+  <section>
+    <h2>For businesses, mainly in the UK. Remote from Hungary.</h2>
+    <ul>
+      <li>Software development</li>
+      <li>Web design</li>
+      <li>Business consulting</li>
+      <li>Software licence sales <small>on commission</small></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <a class="mail" href="mailto:hello@deliszilagyi.com">hello@deliszilagyi.com</a>
+  <dl>
+    <div><dt>Registered name</dt><dd lang="hu">Szilágyi Ferenc Deli egyéni vállalkozó</dd></div>
+    <div><dt>Legal form</dt><dd>Hungarian sole trader, registered 1 January 2027</dd></div>
+    <div><dt>Address</dt><dd>Gerecse utca 1, 2094 Nagykovácsi, Hungary</dd></div>
+    <div><dt>Registration number</dt><dd>63261327</dd></div>
+    <div><dt>Tax number</dt><dd>92666911-1-33</dd></div>
+    <div><dt>Register</dt><dd>Hungarian register of sole traders, kept by NAV</dd></div>
+  </dl>
+</footer>
+<script>
+{
+// A live 2D wave equation. The letters of the name are solid walls, so the sound bends around them.
+const room=document.getElementById('room'),cv=document.getElementById('c'),g=cv.getContext('2d'),name=document.getElementById('n'),src=document.getElementById('s');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let W,H,cell,a,b,wall,img,t=0,sx=.72,sy=.27,seen=true,raf=0;
+
+function build(){
+  const w=room.clientWidth,h=room.clientHeight;
+  cell=Math.max(2.5,Math.sqrt(w*h/52000));
+  W=Math.ceil(w/cell);H=Math.ceil(h/cell);
+  cv.width=W;cv.height=H;a=new Float32Array(W*H);b=new Float32Array(W*H);wall=new Uint8Array(W*H);img=g.createImageData(W,H);
+  // Draw the same letters, in the same place, into the grid.
+  const m=document.createElement('canvas');m.width=W;m.height=H;
+  const q=m.getContext('2d',{willReadFrequently:true}),st=getComputedStyle(name),fs=parseFloat(st.fontSize),r0=room.getBoundingClientRect();
+  q.scale(1/cell,1/cell);q.font=`${st.fontWeight} ${fs}px ${st.fontFamily}`;q.textBaseline='alphabetic';
+  if('letterSpacing' in q)q.letterSpacing=st.letterSpacing;
+  for(const s of name.children){
+    const r=s.getBoundingClientRect(),f=q.measureText(s.textContent),asc=f.fontBoundingBoxAscent,desc=f.fontBoundingBoxDescent;
+    q.fillText(s.textContent,r.left-r0.left,r.top-r0.top+(r.height-(asc+desc))/2+asc);
+  }
+  const d=q.getImageData(0,0,W,H).data;
+  for(let i=0;i<W*H;i++)wall[i]=d[i*4+3]>110?1:0;
+  // Start with the room already full of sound, so the first paint is the picture.
+  t=0;for(let i=0;i<420;i++)step();draw();
+  place();
+}
+function place(){src.style.left=sx*100+'%';src.style.top=sy*100+'%'}
+
+function step(){
+  const c=.24,k=.9985;
+  for(let y=1;y<H-1;y++)for(let x=1,i=y*W+1;x<W-1;x++,i++){
+    if(wall[i]){b[i]=0;continue}
+    const p=a[i],l=wall[i-1]?p:a[i-1],r=wall[i+1]?p:a[i+1],u=wall[i-W]?p:a[i-W],d=wall[i+W]?p:a[i+W];
+    b[i]=(2*p-b[i]+c*(l+r+u+d-4*p))*k;
+  }
+  // Edges let most of the sound out.
+  for(let x=0;x<W;x++){b[x]=b[x+W]*.9;b[(H-1)*W+x]=b[(H-2)*W+x]*.9}
+  for(let y=0;y<H;y++){b[y*W]=b[y*W+1]*.9;b[y*W+W-1]=b[y*W+W-2]*.9}
+  const X=Math.min(W-3,Math.max(2,Math.round(sx*W))),Y=Math.min(H-3,Math.max(2,Math.round(sy*H))),f=Math.sin(t*.21)*.5;
+  for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const q=(Y+j)*W+X+i;if(!wall[q])b[q]+=f*(i||j?.5:1)}
+  t++;const z=a;a=b;b=z;
+}
+function draw(){
+  const o=img.data;
+  for(let i=0,j=0;i<W*H;i++,j+=4){
+    let v=a[i]*.62;v=v>1?1:v<-1?-1:v;
+    // Rest is pale green. Crests go to near white, troughs to a mid green that keeps the name readable.
+    if(v>0){o[j]=228+v*24;o[j+1]=238+v*14;o[j+2]=224+v*22}
+    else{o[j]=228+v*98;o[j+1]=238+v*62;o[j+2]=224+v*72}
+    o[j+3]=255;
+  }
+  g.putImageData(img,0,0);
+}
+function frame(){raf=0;if(!seen||document.hidden||still.matches)return;step();step();step();draw();raf=requestAnimationFrame(frame)}
+function run(){if(!still.matches&&!raf)raf=requestAnimationFrame(frame)}
+
+function move(e){const r=room.getBoundingClientRect();sx=Math.min(.98,Math.max(.02,(e.clientX-r.left)/r.width));sy=Math.min(.97,Math.max(.03,(e.clientY-r.top)/r.height));place();if(still.matches){a.fill(0);b.fill(0);for(let i=0;i<420;i++)step();draw()}}
+let held=false;
+src.addEventListener('pointerdown',e=>{held=true;src.setPointerCapture(e.pointerId)});
+src.addEventListener('pointermove',e=>held&&move(e));
+for(const k of['pointerup','pointercancel'])src.addEventListener(k,()=>held=false);
+room.addEventListener('click',e=>{if(e.target!==src)move(e)});
+src.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const r=room.getBoundingClientRect();move({clientX:r.left+sx*r.width+d[0]*24,clientY:r.top+sy*r.height+d[1]*24})});
+
+const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)run()});
+document.addEventListener('visibilitychange',()=>document.hidden||run());
+still.addEventListener('change',run);
+let w0=0,h0=0;
+const ro=new ResizeObserver(()=>{const w=room.clientWidth,h=room.clientHeight;if(w===w0&&Math.abs(h-h0)<2)return;w0=w;h0=h;build();run()});
+ro.observe(room);io.observe(room);
+document.fonts?.ready.then(()=>{build();run()});
+}
+</script>
+</body>
+</html>
