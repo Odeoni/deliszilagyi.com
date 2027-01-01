@@ -31,6 +31,7 @@ footer a:focus-visible{outline-color:var(--sun)}
 h1{position:absolute;left:4vw;bottom:clamp(104px,15vh,150px);margin:0;font-weight:600;font-size:clamp(76px,19.5vw,330px);line-height:.84;letter-spacing:-.045em;pointer-events:none;user-select:none}
 h1 span{display:block}
 .room p{position:absolute;left:4.6vw;right:4.6vw;bottom:clamp(28px,5vh,48px);margin:0;font-size:clamp(18px,1.7vw,26px);line-height:1.25;font-weight:500;pointer-events:none}
+.story{position:absolute;right:4.6vw;top:clamp(22px,3.4vh,34px);z-index:1;font-size:clamp(18px,1.7vw,26px);line-height:1.25;font-weight:500}
 .src{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none}
 .src::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--pine)}
 .src:active{cursor:grabbing}
@@ -55,6 +56,7 @@ dt{color:var(--soft)}dd{margin:0}
     <canvas id="c" aria-hidden="true"></canvas>
     <h1 id="n" aria-label="Deli Szilágyi"><span>Deli</span><span>Szilágyi</span></h1>
     <p>Software and websites for businesses.</p>
+    <a class="story" href="/story/">Story</a>
     <button class="src" id="s" type="button" aria-label="Sound source. Move it with the arrow keys."></button>
   </header>
   <section>
